@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пиксельная графика — Гид по свитеру</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #7c3aed 0%, #db2777 50%, #f97316 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        /* Мерцающие частички */
+.particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    animation: sparkle 3s infinite;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9em;
+            margin-bottom: 40px;
+        }
+        
+        .pattern-desc {
+            text-align: center;
+            color: #475569;
+            font-size: 1.1em;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+        }
+        
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .color-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .color-desc {
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+        
+        .combo-preview {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .combo-color {
+            flex: 1;
+            height: 60px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+        }
+        /* Кнопка "Ваш узор" */
+.pattern-btn {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    color: white;
+    border: none;
+    padding: 18px 35px;
+    border-radius: 15px;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+    display: block;
+    margin: 30px auto;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.pattern-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(245, 158, 11, 0.6);
+}
+
+/* Модальное окно для изображения */
+.image-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.image-modal.active {
+    display: flex;
+}
+
+.image-modal-content {
+    max-width: 95%;
+    max-height: 95%;
+    position: relative;
+}
+
+.image-modal-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.image-close-btn {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    font-size: 3em;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+.image-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 45px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2em;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+        
+        .close-btn:hover {
+            color: #db2777;
+        }
+        
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            color: #1e293b;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .yarn-list {
+            margin-top: 20px;
+        }
+        
+        .yarn-category {
+            margin-bottom: 30px;
+        }
+        
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            color: #7c3aed;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .yarn-item {
+            background: rgba(248, 250, 252, 0.8);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #db2777;
+        }
+        
+        .yarn-name {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .yarn-details {
+            color: #64748b;
+            font-size: 0.95em;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 5px solid #f59e0b;
+            margin-top: 30px;
+        }
+        
+        .tip-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            color: #92400e;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .tip-text {
+            color: #78350f;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+        
+        .calculation-box {
+            background: rgba(239, 246, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 2px solid #7c3aed;
+        }
+        
+        .calc-title {
+            font-weight: 700;
+            color: #7c3aed;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+        }
+        
+        .calc-item {
+            color: #475569;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .hero {
+                padding: 40px 30px;
+            }
+            
+            .glass-card {
+                padding: 25px;
+            }
+            
+            .modal-content {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Узор 16: Пиксельная графика</h1>
+            <p class="subtitle">Квадратные блоки для современного свитера</p>
+            <p class="copyright">30.09.2025 © Вязать здорово | Магия узора | 2025</p>
+            <p class="pattern-desc">
+                Ваш мозаичный узор создаёт эффект ретро-игры с чёткими геометрическими блоками! Это один из самых стильных и современных узоров — идеально подходит для модных вещей. "Пиксельная графика" выглядит графично и смело, а вяжется легко благодаря простым квадратным мотивам.
+            </p>
+        </div>
+        
+        <div class="grid">
+            <div class="glass-card">
+                <div class="card-title">
+                    <span class="color-badge" style="background: #c084fc;"></span>
+                    Сирень
+                </div>
+                <p class="color-desc">
+                    Романтичный, нежный оттенок, который добавляет воздушности и свежести. Отлично работает как основной цвет для женственного свитера.
+                </p>
+                <button class="btn" onclick="openModal('combo1')">Лучшие сочетания</button>
+            </div>
+            
+            <div class="glass-card">
+                <div class="card-title">
+                    <span class="color-badge" style="background: #881337;"></span>
+                    Красное вино
+                </div>
+                <p class="color-desc">
+                    Насыщенный, драматичный тон с благородством и глубиной. Это цвет уверенности и стиля, создающий яркий акцент.
+                </p>
+                <button class="btn" onclick="openModal('combo2')">Лучшие сочетания</button>
+            </div>
+            
+            <div class="glass-card">
+                <div class="card-title">
+                    <span class="color-badge" style="background: #7c3aed;"></span>
+                    Фиолетовый
+                </div>
+                <p class="color-desc">
+                    Загадочный и элегантный, создаёт ощущение роскоши и креативности. Идеален как база для современного свитера.
+                </p>
+                <button class="btn" onclick="openModal('combo3')">Лучшие сочетания</button>
+            </div>
+            
+            <div class="glass-card">
+                <div class="card-title">
+                    <span class="color-badge" style="background: #fecdd3;"></span>
+                    Пудровый
+                </div>
+                <p class="color-desc">
+                    Деликатный и утончённый, смягчает яркие акценты и добавляет баланс. Создаёт нежный, женственный образ.
+                </p>
+                <button class="btn" onclick="openModal('combo4')">Лучшие сочетания</button>
+            </div>
+        </div>
+        
+        <div class="glass-card">
+            <div class="card-title">Рекомендации по пряже</div>
+            <p class="color-desc">
+                Для свитера важна мягкость и комфорт при носке. Все цвета должны быть из одной серии пряжи для одинаковой толщины нити!
+            </p>
+            <button class="btn" onclick="openModal('yarn')">Подробный гид по пряже</button>
+            
+            <div class="calculation-box">
+                <div class="calc-title">Расчёт пряжи для свитера (размер 44-46):</div>
+                <div class="calc-item">• Основной цвет: 500-600 г</div>
+                <div class="calc-item">• Контрастный цвет: 300-400 г</div>
+                <div class="calc-item">• Крючок: 3,5-4 мм</div>
+                <div class="calc-item">• Толщина пряжи: 250-300 м/100 г</div>
+            </div>
+        </div>
+        
+        <div class="glass-card">
+            <div class="tip-box">
+                <div class="tip-title">Совет от Анны А.</div>
+                <div class="tip-text">
+                    Для свитера выбирайте 2 цвета, максимум 3. Узор "Пиксельная графика" сам по себе активный, и два контрастных оттенка создадут достаточно визуального интереса без перегруза.<br><br>
+                    <strong>Обязательно:</strong> свяжите образец 10×10 см и постирайте его — так вы увидите, как ведёт себя пряжа и как выглядят цвета вместе после стирки!
+                </div>
+<!-- Кнопка "Ваш узор" -->
+<button class="pattern-btn" onclick="openImageModal()">🎨 ВАШ УЗОР</button>
+
+<!-- Модальное окно для изображения -->
+<div id="imageModal" class="image-modal">
+    <div class="image-modal-content">
+        <button class="image-close-btn" onclick="closeImageModal()">×</button>
+        <img id="patternImage" src="https://vyazanie-pro.ru/sitepro/images/yzor16.jpg" alt="Ваш узор">
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Combo 1 -->
+    <div id="combo1" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('combo1')">&times;</button>
+            <h2 class="modal-title">Сочетания с сиренью</h2>
+            
+            <div style="margin-bottom: 30px;">
+                <h3 style="color: #7c3aed; margin-bottom: 15px; font-size: 1.3em;">Контрастная пара</h3>
+                <div class="combo-preview">
+                    <div class="combo-color" style="background: #c084fc;"></div>
+                    <div class="combo-color" style="background: #881337;"></div>
+                </div>
+                <p style="color: #475569; line-height: 1.7;"><strong>Сирень + Красное вино</strong><br>Максимальный контраст! Нежность встречается со страстью. Узор "Пиксельная графика" будет очень чётким и выразительным.</p>
+            </div>
+            
+            <div>
+                <h3 style="color: #7c3aed; margin-bottom: 15px; font-size: 1.3em;">Современная пара</h3>
+                <div class="combo-preview">
+                    <div class="combo-color" style="background: #c084fc;"></div>
+                    <div class="combo-color" style="background: #7c3aed;"></div>
+                </div>
+                <p style="color: #475569; line-height: 1.7;"><strong>Сирень + Фиолетовый</strong><br>Монохромное сочетание в сиренево-фиолетовой гамме. Создаёт эффект градиента, очень стильно и современно.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Combo 2 -->
+    <div id="combo2" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('combo2')">&times;</button>
+            <h2 class="modal-title">Сочетания с красным вином</h2>
+            
+            <div style="margin-bottom: 30px;">
+                <h3 style="color: #7c3aed; margin-bottom: 15px; font-size: 1.3em;">Контрастная пара</h3>
+                <div class="combo-preview">
+                    <div class="combo-color" style="background: #881337;"></div>
+                    <div class="combo-color" style="background: #c084fc;"></div>
+                </div>
+                <p style="color: #475569; line-height: 1.7;"><strong>Красное вино + Сирень</strong><br>Максимальный контраст! Страсть встречается с нежностью. Драматичное и выразительное сочетание.</p>
+            </div>
+            
+            <div>
+                <h3 style="color: #7c3aed; margin-bottom: 15px; font-size: 1.3em;">Драматичная пара</h3>
+                <div class="combo-preview">
+                    <div class="combo-color" style="background: #881337;"></div>
+                    <div class="combo-color" style="background: #fecdd3;"></div>
+                </div>
+                <p style="color: #475569; line-height: 1.7;"><strong>Красное вино + Пудровый</strong><br>Контраст тёплого и холодного. Пудровый смягчает интенсивность вина, создавая романтичный винтажный эффект.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Combo 3 -->
+    <div id="combo3" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('combo3')">&times;</button>
+            <h2 class="modal-title">Сочетания с фиолетовым</h2>
+            
+            <div style="margin-bottom: 30px;">
+                <h3 style="color: #7c3aed; margin-bottom: 15px; font-size: 1.3em;">Гармоничная пара</h3>
+                <div class="combo-preview">
+                    <div class="combo-color" style="background: #7c3aed;"></div>
+                    <div class="combo-color" style="background: #fecdd3;"></div>
+                </div>
+                <p style="color: #475569; line-height: 1.7;"><strong>Фиолетовый + Пудровый</strong><br>Элегантное сочетание в одной температуре. Деликатный контраст создаёт изысканный, благородный образ. Идеально для повседневной носки.</p>
+            </div>
+            
+            <div>
+                <h3 style="color: #7c3aed; margin-bottom: 15px; font-size: 1.3em;">Монохромная пара</h3>
+                <div class="combo-preview">
+                    <div class="combo-color" style="background: #7c3aed;"></div>
+                    <div class="combo-color" style="background: #c084fc;"></div>
+                </div>
+                <p style="color: #475569; line-height: 1.7;"><strong>Фиолетовый + Сирень</strong><br>Градиентное сочетание от тёмного к светлому. Создаёт мягкий, элегантный переход в одной цветовой гамме.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Combo 4 -->
+    <div id="combo4" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('combo4')">&times;</button>
+            <h2 class="modal-title">Сочетания с пудровым</h2>
+            
+            <div style="margin-bottom: 30px;">
+                <h3 style="color: #7c3aed; margin-bottom: 15px; font-size: 1.3em;">Романтичная пара</h3>
+                <div class="combo-preview">
+                    <div class="combo-color" style="background: #fecdd3;"></div>
+                    <div class="combo-color" style="background: #881337;"></div>
+                </div>
+                <p style="color: #475569; line-height: 1.7;"><strong>Пудровый + Красное вино</strong><br>Нежность смягчает драматизм. Пудровый оттенок делает винный цвет более благородным и винтажным.</p>
+            </div>
+            
+            <div>
+                <h3 style="color: #7c3aed; margin-bottom: 15px; font-size: 1.3em;">Изысканная пара</h3>
+                <div class="combo-preview">
+                    <div class="combo-color" style="background: #fecdd3;"></div>
+                    <div class="combo-color" style="background: #7c3aed;"></div>
+                </div>
+                <p style="color: #475569; line-height: 1.7;"><strong>Пудровый + Фиолетовый</strong><br>Классическое элегантное сочетание. Мягкий контраст создаёт утончённый образ без излишней яркости.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Yarn -->
+    <div id="yarn" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('yarn')">&times;</button>
+            <h2 class="modal-title">Гид по пряже для свитера</h2>
+            
+            <div class="yarn-list">
+                <div class="yarn-category">
+                    <div class="category-title">Российская пряжа</div>
+                    <div class="yarn-item">
+                        <div class="yarn-name">Пехорка "Мериносовая"</div>
+                        <div class="yarn-details">100% шерсть, 200м/100г — мягкая, не колючая, отличная палитра фиолетовых и винных оттенков</div>
+                    </div>
+                    <div class="yarn-item">
+                        <div class="yarn-name">Троицкая "Каскад"</div>
+                        <div class="yarn-details">100% мериносовая шерсть, 250м/100г — благородные приглушённые тона</div>
+                    </div>
+                    <div class="yarn-item">
+                        <div class="yarn-name">Камтекс "Надежда"</div>
+                        <div class="yarn-details">49% шерсть, 51% акрил, 222м/100г — практичная, тёплая</div>
+                    </div>
+                </div>
+                
+                <div class="yarn-category">
+                    <div class="category-title">Турецкая пряжа</div>
+                    <div class="yarn-item">
+                        <div class="yarn-name">Alize Lanagold</div>
+                        <div class="yarn-details">49% шерсть, 51% акрил, 240м/100г — огромная палитра, есть все ваши оттенки!</div>
+                    </div>
+                    <div class="yarn-item">
+                        <div class="yarn-name">Nako Mohair Delicate</div>
+                        <div class="yarn-details">40% мохер, 60% акрил, 500м/100г — лёгкая, с благородным блеском</div>
+                    </div>
+                    <div class="yarn-item">
+                        <div class="yarn-name">Kartopu Elite Wool</div>
+                        <div class="yarn-details">100% шерсть, 220м/100г — мягкая мериносовая</div>
+                    </div>
+                </div>
+                
+                <div class="yarn-category">
+                    <div class="category-title">Европейская пряжа (Drops)</div>
+                    <div class="yarn-item">
+                        <div class="yarn-name">Drops Nepal</div>
+                        <div class="yarn-details">35% альпака, 65% шерсть, 75м/50г — премиум качество, невероятная мягкость</div>
+                    </div>
+                    <div class="yarn-item">
+                        <div class="yarn-name">Drops Merino Extra Fine</div>
+                        <div class="yarn-details">100% шерсть, 105м/50г — идеальна для свитеров, не колется</div>
+                    </div>
+                    <div class="yarn-item">
+                        <div class="yarn-name">Scheepjes Merino Soft</div>
+                        <div class="yarn-details">50% шерсть, 25% акрил, 25% полиамид, 105м/50г — отличная палитра</div>
+                    </div>
+                </div>
+                
+                <div class="yarn-category">
+                    <div class="category-title">Итальянская пряжа (Премиум)</div>
+                    <div class="yarn-item">
+                        <div class="yarn-name">Lana Gatto Feeling</div>
+                        <div class="yarn-details">70% меринос, 20% шёлк, 10% кашемир, 125м/50г — люкс с шелковистой текстурой</div>
+                    </div>
+                    <div class="yarn-item">
+                        <div class="yarn-name">Lana Gatto Maxi Soft</div>
+                        <div class="yarn-details">100% мериносовая шерсть, 90м/50г — очень мягкая и тёплая</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tip-box" style="margin-top: 30px;">
+                <div class="tip-title">Важно помнить!</div>
+                <div class="tip-text">
+                    Все цвета должны быть из одной серии пряжи для одинаковой толщины нити. Используйте крючок 3,5-4 мм для мозаичных узоров.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+        // Создание мерцающих частичек
+function createParticles() {
+    const particleCount = 50; // Количество частичек
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        // Случайная позиция
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        
+        // Случайная задержка анимации
+        particle.style.animationDelay = Math.random() * 3 + 's';
+        
+        // Случайный размер
+        const size = Math.random() * 3 + 2;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        
+        document.body.appendChild(particle);
+    }
+}
+// Функции для модального окна с изображением
+function openImageModal() {
+    document.getElementById('imageModal').classList.add('active');
+}
+
+function closeImageModal() {
+    document.getElementById('imageModal').classList.remove('active');
+}
+
+// Закрытие по клику вне изображения
+document.getElementById('imageModal').onclick = function(event) {
+    if (event.target.id === 'imageModal') {
+        closeImageModal();
+    }
+}
+// Запуск при загрузке страницы
+createParticles();
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+        
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
